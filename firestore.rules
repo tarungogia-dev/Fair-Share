@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each household lives under a random 8-character code.
+    // Anyone who knows the code can read/write that household; nobody can list households.
+    match /households/{householdId} {
+      allow get, create, update: if true;
+      match /{rest=**} {
+        allow read, write: if true;
+      }
+    }
+  }
+}
